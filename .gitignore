@@ -1,0 +1,7 @@
+*
+!*/
+!.gitignore
+!/README.md
+!/skills/claude-chargeback/SKILL.md
+!/skills/run-claude-engine/SKILL.md
+!/skills/run-claude-engine/engine.py
