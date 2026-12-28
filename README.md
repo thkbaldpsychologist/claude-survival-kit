@@ -20,9 +20,13 @@ A later suspension alone doesn’t undo a fully delivered month. If an earlier s
 
 ## Claude Chargeback
 
-**Locked out of Claude Code?** Give [the checklist](skills/claude-chargeback/SKILL.md) to Codex or another agent. This part works without a Claude login. Paste this prompt with redacted notes.
+**Let Codex or another browser-enabled agent do the paperwork.** Connect the browser profile with your relevant mailbox and Claude Support session. An open tab alone does not grant browser control. If you’re locked out, the agent can still collect email records and check the alternative support route.
 
-> Read `skills/claude-chargeback/SKILL.md`. Build a dated timeline and match each payment to the access I received. Flag missing evidence and credits. Draft a refund request for the documented shortfall. If I already tried that and the issue remains unresolved, prepare a draft for my card issuer. Leave unknowns blank. Don’t submit anything.
+Open the cloned repo in your agent and paste this prompt.
+
+> Use `skills/claude-chargeback/SKILL.md` for my case. Drive the connected browser, collect the relevant receipts, suspension notice and support history into a private folder outside this repo. Check for an existing request first. Open the official refund flow and show me the request before sending. After approval, talk to Fin or the available support agent, save the full reply and report the outcome and missing evidence. Do not cancel anything or file a dispute.
+
+A pending ticket stays pending. If the refund is granted, keep the confirmation and check for the credit. [Open the manual checklist](skills/claude-chargeback/SKILL.md) if you prefer to handle the conversation yourself.
 
 If Claude Code is still available, use `/claude-chargeback`. A temporary usage limit or failed login alone doesn’t establish a suspension. Check the reset time or your login before starting a billing dispute.
 
