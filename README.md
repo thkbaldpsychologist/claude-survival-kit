@@ -18,26 +18,7 @@ Claude Survival Kit works with **Codex or another coding agent**. No need to ask
 
 A later suspension alone doesn’t undo a fully delivered month. If an earlier subscription had its own documented shortfall, ask for a separate review and check the deadline for that payment.
 
-## 1. Distill Claude Model
-
-> [!WARNING]
-> **Running Distill Claude Model may get your Claude account suspended or banned.** Codex still sends requests through your Claude account. Check [Anthropic’s terms](https://www.anthropic.com/legal/consumer-terms) before automating requests or using outputs to train a model. If you rely on this account, consider skipping this skill. The refund checklist works independently.
-
-**Recommended: run the engine from Codex or another terminal-enabled agent.** Clone the repo using the [install instructions](#install), open it in your agent and paste this prompt.
-
-> Read `skills/distill-claude-model/SKILL.md`. Resolve `skills/distill-claude-model/engine.py` to an absolute path, then run it once with Python 3 in a fresh working directory outside the repo. Use no arguments. Report the output paths and stop on any error.
-
-The agent manages the local files. The engine still needs an active Claude login and the Claude CLI. It cannot restore suspended access.
-
-If you prefer Claude Code, run `/distill-claude-model` in a fresh directory.
-
-No seed file. No homework. Claude picks ten questions, saves them to `claude-questions.txt`, then answers each with a brief explanation in `claude-answers.jsonl`. A full batch uses eleven headless requests. Run again in the same directory to resume. A completed batch costs no further headless requests. Start in another empty directory for a new batch.
-
-Already have questions? Use `/distill-claude-model questions.txt answers.jsonl` with one question per line. The old `/run-claude-engine` command still works.
-
-This skill prepares examples for review. It does not train a model, extract weights or collect private reasoning. Questions go to Claude via `claude -p`. Leave secrets out. Usage may incur charges. Check your plan and [terms](https://www.anthropic.com/legal/consumer-terms) before automation or training.
-
-## 2. Claude Chargeback
+## Claude Chargeback
 
 **Locked out of Claude Code?** Give [the checklist](skills/claude-chargeback/SKILL.md) to Codex or another agent. This part works without a Claude login. Paste this prompt with redacted notes.
 
@@ -49,26 +30,18 @@ If Claude Code is still available, use `/claude-chargeback`. A temporary usage l
 
 For the checklist alone, open the link above. No install required.
 
-For Codex or another agent, run the first two commands and open the cloned directory. The engine requires Python 3.9+ and Claude Code on macOS or Linux. Continue through the copy step for Claude Code slash commands.
+For Codex or another agent, open the cloned directory after the first two commands. To install the optional Claude Code command, run the remaining lines and start a fresh session. An existing installation is left untouched.
 
 ```sh
 git clone https://github.com/thkbaldpsychologist/claude-survival-kit.git
 cd claude-survival-kit
 mkdir -p "$HOME/.claude/skills"
-for skill in distill-claude-model claude-chargeback run-claude-engine; do
-  target="$HOME/.claude/skills/$skill"
-  if [ ! -e "$target" ]; then
-    cp -R "skills/$skill" "$target"
-  fi
-done
+if [ ! -e "$HOME/.claude/skills/claude-chargeback" ]; then
+  cp -R skills/claude-chargeback "$HOME/.claude/skills/"
+fi
 ```
 
-Existing skills are skipped. If upgrading, back up your old `run-claude-engine` folder and replace it with the alias in this repo. Start a fresh Claude Code session.
-
-For a headless run from a fresh working directory, use
-`python3 ~/.claude/skills/distill-claude-model/engine.py`.
-
-Keep receipts, statements, support emails and datasets out of GitHub. Use fictional examples in issues.
+Keep receipts, statements, support emails and account details out of GitHub. Use fictional examples in issues.
 
 Unofficial and independent of Anthropic.
 
