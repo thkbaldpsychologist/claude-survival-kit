@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Browser-first refund workflow
 
-**Use the connected browser yourself.** When the user requests help with their own case, collect accessible evidence and prepare the request before asking them to gather files manually. For draft-only work, stay read-only. A request to install or edit this skill never authorizes a live case.
+**Use the connected browser yourself.** When the user requests help with their own case, collect accessible evidence and prepare the request before asking them to gather files manually. **Always contact Anthropic Support / Fin first and save the written response before starting a card dispute.** Do not skip merchant contact or select "no proof" when support is reachable. For draft-only work, stay read-only. A request to install or edit this skill never authorizes a live case.
 
 1. **Check access.** Use the agent’s browser integration with the intended profile. Verify the affected account and billing channel. If ambiguous, ask which account. Pause for user sign-in, verification or CAPTCHA. Never collect passwords, cookies or codes. If browser control is unavailable, offer the checklist below and identify what remains missing.
 2. **Collect only relevant records.** Search the authorized mailbox around the billing and access dates for Claude or Anthropic receipts, plan changes, renewal notices, cancellations, suspension, appeal and support replies. Open full threads and match the account, invoice, dates and currency. Check Sent and prior support conversations before contacting anyone. Use an accessible billing page or supplied redacted transaction record to reconcile charges. Never open banking sites by default.
@@ -32,6 +32,12 @@ I paid [amount and currency] for [plan] covering [dates]. I used the service thr
 
 ## Issuer review if unresolved
 
-I authorized [transaction]. My concern is [specific paid service unavailable]. I received [service actually delivered]. I contacted the merchant on [date] and [actual outcome]. I request review of [amount] based on [calculation]. Enclosed are [numbered evidence items].
+Quote the matching card network reason code from the card brand on your receipt:
+- **Visa:** `Visa 13.3` (Not as Described or Defective Merchandise/Services, Interruption of Ongoing Services)
+- **Mastercard:** `Mastercard 4853` (Not as Described / Defective, Interruption of Ongoing Services)
+
+Only draft an issuer review after contacting the merchant and saving the actual reply (ticket/conversation ID and screenshot). Check the full invoice series for chained upgrades/proration credits so every affected payment in the chain is accounted for accurately.
+
+I authorized [transaction(s) and invoice/receipt IDs]. Requested network reason code: [Visa 13.3 / Mastercard 4853]. My concern is [specific paid service unavailable]. I received [service actually delivered]. I contacted the merchant on [date, channel, conversation/ticket ID] and [actual written outcome]. I request review of [amount] based on [calculation], accounting for [prior credits/refunds]. Enclosed are [receipt/invoice PDFs, suspension notice, merchant contact proof].
 
 Never call an authorized payment fraud. Report later refunds or restoration to the issuer. Do not claim the same loss twice.

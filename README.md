@@ -8,9 +8,9 @@ Claude Survival Kit works with **Codex or another coding agent**. No need to ask
 
 ## What to do if you get banned by Claude
 
-1. **Save the evidence.** Keep the suspension notice, invoices, promised access dates and support replies. Record when access actually stopped and any service you received.
-2. **Appeal or request a refund.** An account appeal asks Anthropic to restore access. A refund request asks for money back. Use the official links above for the outcome you want.
-3. **If billing remains unresolved, contact your card issuer.** Ask which deadline applies and what evidence it needs. Describe the authorized purchase accurately. See [Visa’s UK purchase dispute guide](https://www.visa.co.uk/how-you-pay-matters/chargeback-purchase-disputes.html) for an example. Your issuer’s process may differ.
+1. **Save the evidence.** Keep the suspension notice, all invoices/receipts in the subscription chain (including upgrades with proration credits), promised access dates, and support replies. Record when access actually stopped and any service you received.
+2. **Contact Anthropic Support / Fin first.** Always request a refund for each specific receipt through the official support flow and wait for a written response before opening a card dispute. Save the conversation ID and screenshot. (An account appeal asks to restore access; a refund request asks for money back.)
+3. **If billing remains unresolved, contact your card issuer.** Attach the merchant contact proof and all matching receipt/invoice PDFs. Quote the matching network reason code from your receipt (`Visa 13.3` or `Mastercard 4853`, Not as Described / Defective, Interruption of Ongoing Services), check the applicable deadline (e.g. 120 days), and describe the authorized purchase accurately. See [Visa’s UK purchase dispute guide](https://www.visa.co.uk/how-you-pay-matters/chargeback-purchase-disputes.html) for an example. Your issuer’s process may differ.
 
 ### Can I get a refund for a previous Claude subscription payment?
 
