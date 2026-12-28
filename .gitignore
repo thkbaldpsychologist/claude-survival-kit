@@ -5,3 +5,5 @@
 !/skills/claude-chargeback/SKILL.md
 !/skills/run-claude-engine/SKILL.md
 !/skills/run-claude-engine/engine.py
+!/skills/distill-claude-model/SKILL.md
+!/skills/distill-claude-model/engine.py

@@ -1,41 +1,38 @@
-# fuck-claude
+# Claude Survival Kit
 
-**Claude can write a sonnet in six seconds. Ask for a refund and suddenly it’s a fucking haiku.**
+Claude writes the quiz, sits the exam, and saves the answers. If Claude locks you out, the paperwork still works.
 
-> Your access has ceased.<br>
-> Your subscription still renews.<br>
-> Please rate our support.
+## 1. Distill Claude Model
 
-Two independent Claude Code skills. One keeps the good answers. The other helps you explain to a human why you’re paying for a login screen.
-
-## 🧠 Keep the good bits
-
-Put one question per line in a UTF-8 text file. Try these first.
+In a fresh directory, open Claude Code and type
 
 ```text
-Why does my sourdough starter smell like a dive bar?
-How do I explain a race condition using two drunk chefs and one pizza?
+/distill-claude-model
 ```
 
-Run `/run-claude-engine questions.txt answers.jsonl` in Claude Code. Each line of the output contains a prompt, an answer and a short explanation. It saves each success immediately. Run the same command again to skip completed prompts.
+No seed file. No homework. Claude picks ten questions, saves them to `claude-questions.txt`, then answers each with a brief explanation in `claude-answers.jsonl`. A full batch uses eleven headless requests. Run again in the same directory to resume. A completed batch costs no further headless requests. Start in another empty directory for a new batch.
 
-This sends the questions to Claude through `claude -p`. Keep secrets and financial documents out. It uses your configured Claude account and may incur charges. Check your plan and [terms](https://www.anthropic.com/legal/consumer-terms) before running or reusing outputs. No private thoughts, model weights or magic mind-reading.
+Already have questions? Use `/distill-claude-model questions.txt answers.jsonl` with one question per line. The old `/run-claude-engine` command still works.
 
-## 🧾 Banned mid-subscription?
+This skill prepares examples for review. It does not train a model, extract weights or collect private reasoning. Questions go to Claude via `claude -p`. Leave secrets out. Usage may incur charges. Check your plan and [terms](https://www.anthropic.com/legal/consumer-terms) before automation or training.
 
-Use `/claude-chargeback` to prepare a timeline, a refund request and, if needed, a draft for your card issuer. If you’re locked out of Claude Code too, [open the checklist directly](skills/claude-chargeback/SKILL.md). Markdown has yet to suspend anyone.
+## 2. Claude Chargeback
 
-Be honest about what you used. A suspension alone doesn’t establish a refund entitlement. Nothing gets filed automatically.
+**Hit a usage limit?** Wait for the reset and resume. If sign-in failed, check your login.
+
+**Confirmed suspension cut short a paid period?** Use `/claude-chargeback` to review the dates, document service received and request a refund for any substantiated shortfall. If unresolved, the skill can draft a request for issuer review. Nothing is filed automatically.
+
+Locked out of Claude Code too? [Open the checklist and templates directly](skills/claude-chargeback/SKILL.md). Markdown has yet to suspend anyone.
 
 ## Install
 
-With Git, Python 3.9+ and Claude Code on macOS or Linux, run these in a terminal. The copy skips existing skill folders.
+Use Git, Python 3.9+ and Claude Code on macOS or Linux.
 
 ```sh
-git clone https://github.com/thkbaldpsychologist/fuck-claude.git
-cd fuck-claude
+git clone https://github.com/thkbaldpsychologist/claude-survival-kit.git
+cd claude-survival-kit
 mkdir -p "$HOME/.claude/skills"
-for skill in claude-chargeback run-claude-engine; do
+for skill in distill-claude-model claude-chargeback run-claude-engine; do
   target="$HOME/.claude/skills/$skill"
   if [ ! -e "$target" ]; then
     cp -R "skills/$skill" "$target"
@@ -43,9 +40,11 @@ for skill in claude-chargeback run-claude-engine; do
 done
 ```
 
-Start a fresh Claude Code session. For headless use from your terminal, run
-`python3 ~/.claude/skills/run-claude-engine/engine.py questions.txt answers.jsonl`.
+Existing skills are skipped. If upgrading, back up your old `run-claude-engine` folder and replace it with the alias in this repo. Start a fresh Claude Code session.
 
-**Please keep your receipts out of GitHub.** Never post statements, support emails, account identifiers or generated datasets in issues. Use made-up examples.
+For a headless run from a fresh working directory, use
+`python3 ~/.claude/skills/distill-claude-model/engine.py`.
 
-Unofficial. No affiliation with Anthropic. Probably obvious from the name.
+Keep receipts, statements, support emails and datasets out of GitHub. Use fictional examples in issues.
+
+Unofficial and independent of Anthropic.
