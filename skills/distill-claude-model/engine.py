@@ -11,7 +11,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("source", type=Path, nargs="?", help="Omit to generate or resume ten questions")
 parser.add_argument("output", type=Path, nargs="?")
 args = parser.parse_args()
-print("Questions go to Claude. Usage may cost money and automated use may risk account restrictions.", file=sys.stderr)
+print("WARNING: Automated use may get your Claude account suspended or banned. Questions go to Claude and usage may cost money.", file=sys.stderr)
 auto = args.source is None
 source = args.source or Path("claude-questions.txt")
 output = args.output or (Path("claude-answers.jsonl") if auto else source.with_name(source.name + ".answers.jsonl"))

@@ -20,6 +20,9 @@ A later suspension alone doesn’t undo a fully delivered month. If an earlier s
 
 ## 1. Distill Claude Model
 
+> [!WARNING]
+> **Running Distill Claude Model may get your Claude account suspended or banned.** Codex still sends requests through your Claude account. Check [Anthropic’s terms](https://www.anthropic.com/legal/consumer-terms) before automating requests or using outputs to train a model. If you rely on this account, consider skipping this skill. The refund checklist works independently.
+
 **Recommended: run the engine from Codex or another terminal-enabled agent.** Clone the repo using the [install instructions](#install), open it in your agent and paste this prompt.
 
 > Read `skills/distill-claude-model/SKILL.md`. Resolve `skills/distill-claude-model/engine.py` to an absolute path, then run it once with Python 3 in a fresh working directory outside the repo. Use no arguments. Report the output paths and stop on any error.
